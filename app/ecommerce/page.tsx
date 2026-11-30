@@ -67,11 +67,11 @@ const STEPS = [
   },
   {
     title: "Build & launch",
-    body: "I set everything up in your accounts and walk you through it before it goes live.",
+    body: "You open each account in your business's name, since they ask for your ID and payment details, and add me as staff. I build everything there and walk you through it before launch.",
   },
   {
     title: "Handoff",
-    body: "Every account is registered to an email you control, so it's yours from day one. I work under my own staff login, which you can keep for ongoing help or remove at handoff. You also get short docs for the day-to-day.",
+    body: "The accounts were yours from the start, so there's nothing to transfer. Keep my staff login for ongoing help or remove it, and you get short docs for the day-to-day.",
   },
 ] as const;
 
