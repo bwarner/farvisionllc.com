@@ -19,22 +19,22 @@ const IntroSection: React.FC<IntroSectionProps> = ({ className }) => {
   return (
     <section ref={ref} id="intro" className="wrapper style1 fullscreen fade-up">
       <div className="inner">
-        <h1>Farvision LLC</h1>
+        <h1>Farvision</h1>
         <p>
-          A San Francisco-based company with a growing portfolio of web
-          properties &mdash; from AI-powered software tools to e-commerce. We
-          design, build, and ship products from idea to production.
-        </p>
+            I design and build software &mdash; from AI-powered products to
+            the online stores that sell them &mdash; taking ideas from first
+            sketch to production.
+          </p>
 
         <ul className="actions">
           <li>
-            <a href="#products" className="button">
-              Learn more
+            <a href="#services" className="button">
+              Services
             </a>
           </li>
           <li>
-            <a href="/ecommerce" className="button">
-              E-commerce setup
+            <a href="#products" className="button">
+              Products
             </a>
           </li>
         </ul>

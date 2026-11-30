@@ -11,8 +11,8 @@ export interface MenuEntry {
 
 export const HOME_MENU: MenuEntry[] = [
   { id: "#intro", name: "Welcome" },
+  { id: "#services", name: "Services" },
   { id: "#products", name: "Products" },
-  { id: "/ecommerce", name: "E-commerce" },
   { id: "#contact", name: "Contact" },
 ];
 
