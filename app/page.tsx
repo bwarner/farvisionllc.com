@@ -1,13 +1,23 @@
 import type { Metadata } from "next";
+import Services from "@/components/services";
 import Intro from "@/components/intro";
 import Sidebar from "@/components/sidebar";
 import Footer from "@/components/footer";
 import One from "@/components/one";
 
 import Three from "@/components/three";
-import { COMPANY, PLACEHOLDER_PREFIX, PRODUCTS, STORES, productList } from "./lib/legal";
+import {
+  COMPANY,
+  PLACEHOLDER_PREFIX,
+  PRODUCTS,
+  STORES,
+  joinNames,
+  productNames,
+} from "./lib/legal";
 
-const description = `San Francisco company with a growing portfolio of web properties. Creators of ${productList()}, and the coffee brand ${STORES[0].name}.`;
+const live = joinNames(productNames("live"));
+const upcoming = joinNames(productNames("early-access", "in-development"));
+const description = `Software development, AI, and e-commerce setup from San Francisco. Maker of ${live} and the coffee brand ${STORES[0].name}${upcoming ? `, with ${upcoming} in development` : ""}.`;
 
 /** Placeholder values must not reach structured data — a fabricated URL is
  *  worse than an absent one. */
@@ -15,7 +25,7 @@ const resolved = (value: string) =>
   value.startsWith(PLACEHOLDER_PREFIX) ? undefined : value;
 
 export const metadata: Metadata = {
-  title: "Farvision LLC | Software Products & Development",
+  title: "Farvision LLC | Software Development, AI & E-commerce",
   description,
 };
 
@@ -69,6 +79,7 @@ export default function Home() {
       <div id="main-container">
         <div id="wrapper">
           <Intro />
+          <Services />
           <One />
 
           <Three />

@@ -74,8 +74,13 @@ export const AMAZON_DPP = {
   ingestsBuyerPii: false,
 } as const;
 
+export type ProductStatus = "live" | "early-access" | "in-development";
+
 export type Product = {
   name: string;
+  /** Where the product is in its launch, so marketing copy never presents
+   *  an unlaunched product as available. */
+  status: ProductStatus;
   description: string;
   url: string;
   termsUrl: string;
@@ -87,6 +92,7 @@ export type Product = {
 export const PRODUCTS: readonly Product[] = [
   {
     name: "SellAvant",
+    status: "early-access",
     description: "Selling assistant for Amazon sellers.",
     url: "https://sellavant.com",
     termsUrl: "https://sellavant.com/terms",
@@ -95,6 +101,7 @@ export const PRODUCTS: readonly Product[] = [
   },
   {
     name: "ScanSafeguard",
+    status: "in-development",
     description: "AI-powered security scanning.",
     url: "https://scansafeguard.com",
     termsUrl: "https://scansafeguard.com/terms",
@@ -103,6 +110,7 @@ export const PRODUCTS: readonly Product[] = [
   },
   {
     name: "MyAwesomeResume",
+    status: "live",
     description: "AI-powered resume management.",
     url: "https://myawesomeresume.com",
     termsUrl: "https://myawesomeresume.com/terms",
@@ -139,12 +147,11 @@ export const STORES: readonly Store[] = [
     platform: "Shopify",
     paymentProcessor: "Shopify Payments",
     /**
-     * Note the mismatch: customers buy from "Filtered Blend" but the card
-     * statement reads "Farvision". Unrecognized descriptors are a leading
-     * cause of friendly-fraud chargebacks, so the store policies call this
-     * out explicitly until the descriptor is changed in Shopify.
+     * As set in Shopify Payments (Customer billing statement details,
+     * verified 2026-11-29). Shopify fixes the "SP " prefix; issuers may
+     * render it as "SP * FILTERED BLEND".
      */
-    statementDescriptor: "FARVISION",
+    statementDescriptor: "SP FILTERED BLEND",
     data: "Order contents, shipping and billing address, contact details, delivery status, and payment status. Card details are handled by Shopify Payments and never reach our systems.",
   },
 ] as const;
@@ -152,6 +159,21 @@ export const STORES: readonly Store[] = [
 export const PRODUCT_NAMES = PRODUCTS.map((product) => product.name);
 
 /** "SellAvant, ScanSafeguard, and MyAwesomeResume" */
+/** Names of products in a given launch state, in catalog order. */
+export const productNames = (...statuses: ProductStatus[]) =>
+  PRODUCTS.filter((product) => statuses.includes(product.status)).map(
+    (product) => product.name,
+  );
+
+/** "A", "A and B", or "A, B, and C". */
+export const joinNames = (
+  names: readonly string[],
+  conjunction: "and" | "or" = "and",
+) => {
+  if (names.length < 3) return names.join(` ${conjunction} `);
+  return `${names.slice(0, -1).join(", ")}, ${conjunction} ${names[names.length - 1]}`;
+};
+
 export const productList = (conjunction: "and" | "or" = "and") => {
   const names = PRODUCT_NAMES;
   if (names.length < 3) return names.join(` ${conjunction} `);

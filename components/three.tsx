@@ -47,11 +47,8 @@ const GetInTouch: React.FC = () => {
       <div className="inner">
         <h2>Get in touch</h2>
         <p>
-          Have a question about one of our products, or interested in working
-          together? Drop a message &mdash;{" "}
-          <a href="https://www.warnerware.com" target="_blank" rel="noopener noreferrer">
-            Byron Warner
-          </a>, Founder.
+          Have a project in mind, or a question about one of the products?
+          Send a message.
         </p>
 
         <div className="split style1">

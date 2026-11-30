@@ -7,6 +7,8 @@ import {
   PLACEHOLDER_PREFIX,
   POLICY_STATUS,
   PRODUCTS,
+  joinNames,
+  productNames,
   productList,
 } from "@/app/lib/legal";
 
@@ -60,6 +62,18 @@ describe("legal pages", () => {
       }
     },
   );
+
+  it("separates launched products from those still in development", () => {
+    expect(productNames("live")).toEqual(["MyAwesomeResume"]);
+    expect(joinNames(productNames("early-access", "in-development"))).toBe(
+      "SellAvant and ScanSafeguard",
+    );
+    for (const product of PRODUCTS) {
+      expect(["live", "early-access", "in-development"]).toContain(
+        product.status,
+      );
+    }
+  });
 
   it("formats the product list with an Oxford comma", () => {
     expect(productList()).toBe(
