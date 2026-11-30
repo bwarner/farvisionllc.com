@@ -52,7 +52,7 @@ const PACKAGES = [
   {
     icon: "icon solid major fa-truck",
     title: "Ops & shipping",
-    body: "Carrier accounts and discounted rates, label printing, returns, and the unglamorous details, like a card statement name your customers will recognize.",
+    body: "Carrier accounts and discounted rates, label printing, returns, and the details that cause chargebacks, like making sure your store's name, not your LLC's, shows on customers' card statements.",
   },
 ] as const;
 
