@@ -71,7 +71,7 @@ const STEPS = [
   },
   {
     title: "Handoff",
-    body: "You own every account and login, with short docs for the day-to-day. Ongoing help is available if you want it.",
+    body: "Every account is registered to an email you control, so it's yours from day one. I work under my own staff login, which you can keep for ongoing help or remove at handoff. You also get short docs for the day-to-day.",
   },
 ] as const;
 
