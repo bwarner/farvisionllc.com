@@ -147,12 +147,11 @@ export const STORES: readonly Store[] = [
     platform: "Shopify",
     paymentProcessor: "Shopify Payments",
     /**
-     * Note the mismatch: customers buy from "Filtered Blend" but the card
-     * statement reads "Farvision". Unrecognized descriptors are a leading
-     * cause of friendly-fraud chargebacks, so the store policies call this
-     * out explicitly until the descriptor is changed in Shopify.
+     * As set in Shopify Payments (Customer billing statement details,
+     * verified 2026-11-29). Shopify fixes the "SP " prefix; issuers may
+     * render it as "SP * FILTERED BLEND".
      */
-    statementDescriptor: "FARVISION",
+    statementDescriptor: "SP FILTERED BLEND",
     data: "Order contents, shipping and billing address, contact details, delivery status, and payment status. Card details are handled by Shopify Payments and never reach our systems.",
   },
 ] as const;
